@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>250 Preguntas para conversar</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d6336c" />
+<style>
+:root{--bg:#fff7fb;--card:#ffffff;--accent:#d6336c;--muted:#666;--radius:16px;}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;background:linear-gradient(180deg,var(--bg),#fff);color:#222;display:flex;align-items:center;justify-content:center;padding:20px;}
+.app{width:100%;max-width:720px;background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(13,13,13,0.08);padding:20px;display:flex;flex-direction:column;gap:14px;}
+header{display:flex;align-items:center;gap:12px;} .logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffdfe9,#ffeef6);font-size:22px;color:var(--accent);box-shadow:0 6px 18px rgba(214,51,108,0.08);} h1{font-size:18px;margin:0} p.lead{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+select{padding:10px 12px;border-radius:12px;border:1px solid #eee;background:#fff;font-size:15px;appearance:none;min-width:170px;}
+.btn{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600;font-size:15px;box-shadow:0 6px 14px rgba(166,30,77,0.12);}
+.btn.secondary{background:#f3f3f3;color:#333;box-shadow:none;border:1px solid #eee}
+.card{margin-top:6px;padding:18px;border-radius:var(--radius);background:linear-gradient(180deg,#fff,#fff);border:1px solid #f5e8ef;min-height:170px;display:flex;flex-direction:column;justify-content:center;}
+.question{font-size:18px;line-height:1.4;color:#222;margin:0}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.counter{color:var(--muted);font-size:13px}
+.footer{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}.small{font-size:13px;color:var(--muted)}
+@media (max-width:420px){.question{font-size:17px}.logo{width:46px;height:46px}}
+</style>
+</head>
+<body>
+<main class="app" role="main">
+<header>
+<div class="logo">❤</div>
+<div><h1>250 preguntas profundas</h1><p class="lead">Conversaciones íntimas y con inteligencia emocional</p></div>
+</header>
+<div class="controls" aria-hidden="false">
+<label for="categoria" class="small" style="display:block;width:100%;">Elige categoría</label>
+<select id="categoria" aria-label="Categoría">
+<option value="aspiracion">✨ Aspiración</option>
+<option value="confesion">🌙 Confesión</option>
+<option value="union">💞 Unión</option>
+<option value="relaciones">🌹 Relaciones</option>
+<option value="introspeccion">🔮 Introspección</option>
+</select>
+<button id="mostrar" class="btn" aria-label="Generar pregunta">Mostrar pregunta</button>
+<button id="copiar" class="btn secondary" title="Copiar pregunta al portapapeles">Copiar</button>
+</div>
+<section class="card" aria-live="polite">
+<p id="pregunta" class="question">Presiona "Mostrar pregunta" para empezar.</p>
+<div class="meta">
+<span id="categoriaLabel" class="counter">Categoría: —</span>
+<span id="contador" class="counter">— / —</span>
+</div>
+</section>
+<div class="footer">
+<button id="nueva" class="btn secondary">Otra aleatoria</button>
+<div class="small">Guarda este archivo como <code>index.html</code> y ábrelo en tu móvil.</div>
+</div>
+</main>
+<script>
+const PREGUNTAS = {
+aspiracion: [
+"¿Qué sueños todavía no has compartido conmigo?",
+"¿Cuál es tu mayor ambición en la vida?",
+"¿Cómo imaginas nuestra vida dentro de 10 años?",
+"¿Qué legado te gustaría dejar en este mundo?",
+"¿Qué hábito te gustaría desarrollar para crecer como persona?",
+"¿Qué meta personal te haría sentir realizado/a?",
+"¿Qué proyectos pendientes te entusiasma retomar?",
+"¿Qué rol sueñas cumplir en tu comunidad?",
+"¿Qué lugar sueñas con visitar juntos y por qué?",
+"¿Qué aprendizaje te gustaría que definiera tu vida?",
+"¿Qué tipo de persona quieres ser en la vejez?",
+"¿Qué habilidades nuevas deseas adquirir en los próximos años?",
+"¿Cómo te gustaría impactar en la vida de otros?",
+"¿Qué te motiva a seguir adelante en los momentos difíciles?",
+"¿Qué te inspira de las personas que admiras?",
+"¿Qué versión de ti mismo/a aspiras alcanzar?",
+"¿Qué crees que es indispensable para una vida plena?",
+"¿Qué experiencias todavía quieres vivir conmigo?",
+"¿Qué sueño de la infancia aún conservas?",
+"¿Cómo sería tu día ideal en el futuro?",
+"¿Qué papel quieres que juegue el amor en tu vida futura?",
+"¿Qué logros esperas compartir conmigo?",
+"¿Qué miedo te gustaría superar para alcanzar tus metas?",
+"¿Qué aprendizajes quisieras transmitir a los demás?",
+"¿Qué significa para ti la palabra éxito?",
+"¿Qué barreras sientes que te limitan y cómo puedo ayudarte a superarlas?",
+"¿Qué metas compartidas te gustaría construir conmigo?",
+"¿Qué cambios harías en tu vida actual para acercarte a tus sueños?",
+"¿Qué experiencias crees que nos unirían más como pareja?",
+"¿Qué impacto quieres dejar en quienes te rodean?",
+"¿Qué lugar ocupa la creatividad en tus aspiraciones?",
+"¿Qué persona te inspira a ser mejor y por qué?",
+"¿Qué metas profesionales te ilusiona lograr?",
+"¿Qué decisiones crees que marcarán tu futuro?",
+"¿Qué harías si supieras que no puedes fracasar?",
+"¿Qué tipo de aprendizajes te gustaría compartir conmigo?",
+"¿Qué esperas lograr en nuestra relación dentro de unos años?",
+"¿Qué sueños pendientes te causan más ilusión?",
+"¿Qué valores te guían en tus aspiraciones?",
+"¿Qué momentos imaginas contándole a nuestros hijos/nietos en el futuro?",
+"¿Qué huella quieres dejar en mí como pareja?",
+"¿Qué tipo de vida diaria sueñas construir conmigo?",
+"¿Qué riesgos estarías dispuesto/a a tomar por tus sueños?",
+"¿Qué aprendizaje de vida quisieras que los demás recuerden de ti?",
+"¿Qué significa para ti crecer juntos?",
+"¿Qué proyectos compartidos te gustaría iniciar ya?",
+"¿Qué te inspira de nuestras conversaciones?",
+"¿Qué objetivo personal sientes más conectado a nuestra relación?",
+"¿Qué historia quieres que sea la nuestra en el futuro?",
+"¿Qué esperas que descubramos juntos en los próximos años?"
+],
+confesion: [
+"¿Cuál es tu mayor temor en la relación?",
+"¿Qué aspecto de ti mismo/a te cuesta aceptar?",
+"¿Qué error del pasado todavía te pesa?",
+"¿Qué pensamientos guardas por miedo a ser juzgado/a?",
+"¿Qué inseguridad quieres que comprenda mejor?",
+"¿Qué momento conmigo te hizo sentir vulnerable?",
+"¿Qué parte de ti aún no me has mostrado?",
+"¿Qué te cuesta más expresar en palabras?",
+"¿Qué secreto te ha marcado hasta hoy?",
+"¿Qué recuerdo doloroso aún llevas contigo?",
+"¿Qué parte de tu historia no compartes fácilmente?",
+"¿Qué verdad te gustaría confesarme hoy?",
+"¿Qué miedo tienes al perderme?",
+"¿Qué lado de tu personalidad escondes de otros?",
+"¿Qué situación te hizo sentir más solo/a en el pasado?",
+"¿Qué errores sientes que has repetido varias veces?",
+"¿Qué heridas emocionales aún estás sanando?",
+"¿Qué confesión crees que nos acercaría más?",
+"¿Qué te impide confiar completamente a veces?",
+"¿Qué te duele más no haber dicho en su momento?",
+"¿Qué recuerdo prefieres ocultar?",
+"¿Qué parte de tu infancia te cuesta revivir?",
+"¿Qué emoción sueles reprimir más?",
+"¿Qué parte de ti temes que yo no entienda?",
+"¿Qué arrepentimiento aún llevas en silencio?",
+"¿Qué palabra no te atreves a decir en voz alta?",
+"¿Qué sueño abandonaste por miedo?",
+"¿Qué conversación pospones por temor a herir?",
+"¿Qué deseo guardas en secreto?",
+"¿Qué inseguridad surge en tu intimidad?",
+"¿Qué hábito desearías cambiar pero no has podido?",
+"¿Qué te cuesta más compartir conmigo?",
+"¿Qué herida temes reabrir?",
+"¿Qué confesión crees que aliviaría tu alma?",
+"¿Qué te preocupa de nuestro futuro?",
+"¿Qué piensas en silencio cuando discutimos?",
+"¿Qué experiencia aún no has sanado?",
+"¿Qué miedo sientes de mostrártelo todo?",
+"¿Qué promesa te cuesta cumplir contigo mismo/a?",
+"¿Qué error te ayudó a aprender más?",
+"¿Qué sientes cuando no logras expresarte?",
+"¿Qué parte de tu vida aún no logras perdonar?",
+"¿Qué emoción escondes cuando sonríes?",
+"¿Qué recuerdo preferirías borrar?",
+"¿Qué verdad crees que aún no estoy lista/o para escuchar?",
+"¿Qué parte de ti te gustaría abrir más conmigo?",
+"¿Qué emoción callada quieres liberarme ahora?",
+"¿Qué miedo escondes detrás de la calma?",
+"¿Qué confesión podría transformar nuestra confianza?",
+"¿Qué secreto deseas confiarme hoy?"
+],
+union: [
+"¿Qué significa para ti estar “conectados”?",
+"¿Qué gesto mío te hace sentir más amado/a?",
+"¿Qué momento compartido jamás olvidarías?",
+"¿Qué ritual pequeño nos une más?",
+"¿Qué detalle te hace sentir que soy tu hogar?",
+"¿Qué mirada nuestra te marcó más?",
+"¿Qué canción sientes que es “nuestra”?",
+"¿Qué parte de mí sientes más cerca de ti?",
+"¿Qué te hace sentir que somos un equipo?",
+"¿Qué espacio compartido te reconforta más?",
+"¿Qué recuerdo de nosotros revives en silencio?",
+"¿Qué gesto tuyo quisieras que nunca cambie?",
+"¿Qué palabras mías sientes que sanan tu alma?",
+"¿Qué hábito juntos se ha vuelto indispensable?",
+"¿Qué momento cotidiano contigo disfrutas más?",
+"¿Qué significa para ti la intimidad emocional?",
+"¿Qué olor te recuerda a mí?",
+"¿Qué caricia te da más calma?",
+"¿Qué parte de nuestra rutina te encanta?",
+"¿Qué silencio compartido te llena más?",
+"¿Qué experiencia nos unió inesperadamente?",
+"¿Qué proyecto juntos te emociona más?",
+"¿Qué descubrimiento hiciste gracias a mí?",
+"¿Qué instante de complicidad recuerdas siempre?",
+"¿Qué sonrisa mía te derrite más?",
+"¿Qué momento cotidiano sientes como un regalo?",
+"¿Qué pequeño detalle mío te hace sentir único/a?",
+"¿Qué lugar contigo se ha vuelto especial?",
+"¿Qué hábito compartido quieres mantener para siempre?",
+"¿Qué palabra nuestra se ha vuelto símbolo de unión?",
+"¿Qué instante contigo sientes mágico?",
+"¿Qué parte de mí te hace sentir más protegido/a?",
+"¿Qué sensación tienes al despertar conmigo?",
+"¿Qué instante marca la diferencia en tu día?",
+"¿Qué gesto mío siempre te devuelve la calma?",
+"¿Qué parte de nuestra historia narrarías con orgullo?",
+"¿Qué canción representa nuestro amor?",
+"¿Qué mirada nuestra resume nuestra unión?",
+"¿Qué recuerdo compartido quieres revivir?",
+"¿Qué significa para ti nuestro abrazo?",
+"¿Qué instante contigo sientes eterno?",
+"¿Qué palabra nuestra significa complicidad?",
+"¿Qué rincón del mundo eliges para nosotros?",
+"¿Qué emoción surge al pensar en nuestra unión?",
+"¿Qué sonrisa compartida recuerdas más?",
+"¿Qué instante cotidiano sientes sagrado?",
+"¿Qué gesto pequeño te conecta más a mí?",
+"¿Qué experiencia juntos definió nuestro vínculo?",
+"¿Qué significa para ti crecer como pareja?",
+"¿Qué sueñas seguir construyendo conmigo?"
+],
+relaciones: [
+"¿Qué significa para ti el amor verdadero?",
+"¿Qué valores no deben faltar en una relación?",
+"¿Qué aprendiste de relaciones pasadas?",
+"¿Qué entiendes por compromiso en pareja?",
+"¿Qué esperas de mí como compañero/a de vida?",
+"¿Qué diferencia notas entre enamoramiento y amor?",
+"¿Qué significa para ti la fidelidad?",
+"¿Qué papel juega la confianza en nuestra relación?",
+"¿Qué significa discutir con amor?",
+"¿Qué te hace sentir que somos compatibles?",
+"¿Qué rol ocupa la admiración en el amor?",
+"¿Qué significa apoyarse mutuamente?",
+"¿Qué te enseña la paciencia en pareja?",
+"¿Qué límites consideras importantes en el amor?",
+"¿Qué significa ceder en una relación sana?",
+"¿Qué importancia tiene la comunicación para ti?",
+"¿Qué significa cuidarnos emocionalmente?",
+"¿Qué entiendes por libertad dentro de la pareja?",
+"¿Qué significa crecer de la mano?",
+"¿Qué papel juega la ternura en el amor?",
+"¿Qué te enseñó nuestra relación hasta ahora?",
+"¿Qué significa respeto mutuo para ti?",
+"¿Qué rol ocupa la amistad en el amor?",
+"¿Qué entiendes por acompañar sin invadir?",
+"¿Qué significa “ser equipo” para ti?",
+"¿Qué importancia das a la empatía?",
+"¿Qué significa sanar juntos?",
+"¿Qué entiendes por equilibrio en pareja?",
+"¿Qué significa apoyarse en las caídas?",
+"¿Qué diferencia hay entre dependencia y unión?",
+"¿Qué significa perdonar en pareja?",
+"¿Qué importancia tiene el humor en nuestra relación?",
+"¿Qué significa aceptar nuestras diferencias?",
+"¿Qué entiendes por intimidad emocional?",
+"¿Qué rol juega la gratitud en el amor?",
+"¿Qué significa proyectar un futuro juntos?",
+"¿Qué papel juega la pasión en la relación?",
+"¿Qué significa dar sin esperar nada?",
+"¿Qué entiendes por construir confianza?",
+"¿Qué significa escucharnos de verdad?",
+"¿Qué importancia das al apoyo en los sueños?",
+"¿Qué entiendes por vulnerabilidad compartida?",
+"¿Qué significa para ti la lealtad?",
+"¿Qué importancia tiene el cuidado diario?",
+"¿Qué significa enfrentar juntos la incertidumbre?",
+"¿Qué entiendes por balance entre dar y recibir?",
+"¿Qué significa elegirnos cada día?",
+"¿Qué valoras más en nuestra relación?",
+"¿Qué entiendes por compromiso a largo plazo?",
+"¿Qué significa para ti el amor incondicional?"
+],
+introspeccion: [
+"¿Qué parte de ti más te sorprende?",
+"¿Qué emoción te cuesta reconocer en ti mismo/a?",
+"¿Qué aprendiste de tu soledad?",
+"¿Qué te revela tu forma de reaccionar en conflictos?",
+"¿Qué parte de tu carácter más aprecias?",
+"¿Qué emoción escondes con más frecuencia?",
+"¿Qué experiencia te cambió la vida?",
+"¿Qué hábito te refleja más como persona?",
+"¿Qué pensamiento recurrente te acompaña?",
+"¿Qué te inspira a conocerte más?",
+"¿Qué descubriste de ti en nuestra relación?",
+"¿Qué parte de ti aún exploras?",
+"¿Qué significa para ti estar en paz?",
+"¿Qué recuerdo marcó tu identidad?",
+"¿Qué pensamiento no sueles compartir?",
+"¿Qué parte de tu historia te enorgullece más?",
+"¿Qué emoción deseas comprender mejor?",
+"¿Qué faceta tuya emerge en momentos de presión?",
+"¿Qué palabra define tu esencia?",
+"¿Qué aprendiste de tus miedos?",
+"¿Qué parte de ti más agradeces?",
+"¿Qué crees que refleja tu mirada?",
+"¿Qué emoción no sabes nombrar aún?",
+"¿Qué historia personal quisieras reescribir?",
+"¿Qué momento de silencio recuerdas más?",
+"¿Qué descubres cuando te escuchas profundamente?",
+"¿Qué parte de tu niñez conservas viva?",
+"¿Qué emoción temes perder?",
+"¿Qué significado tiene para ti crecer interiormente?",
+"¿Qué enseñanza te dejó tu mayor error?",
+"¿Qué parte de ti ves reflejada en mí?",
+"¿Qué emoción despierta más tu vulnerabilidad?",
+"¿Qué te enseña tu forma de amar?",
+"¿Qué momento te hizo replantear tu vida?",
+"¿Qué aspecto de ti sientes incomprendido?",
+"¿Qué emoción deseas expresar más?",
+"¿Qué aprendiste de tu pasado difícil?",
+"¿Qué parte de ti quieres nutrir más?",
+"¿Qué te enseña tu paciencia?",
+"¿Qué pensamiento guardas en tus noches?",
+"¿Qué emoción surge al verte al espejo?",
+"¿Qué descubrimiento reciente de ti valoras?",
+"¿Qué parte de ti temes mostrar?",
+"¿Qué emoción deseas cultivar en tu vida diaria?",
+"¿Qué significa aceptarte plenamente?",
+"¿Qué pensamiento cambia tu ánimo siempre?",
+"¿Qué parte de ti conectas más conmigo?",
+"¿Qué emoción define tu presente?",
+"¿Qué aprendiste de tu manera de sanar?",
+"¿Qué te revela tu forma de soñar?"
+]
+};
+
+// simple app logic: random per category, notify repeats, persist seen in localStorage
+const categoriaSel = document.getElementById('categoria');
+const mostrarBtn = document.getElementById('mostrar');
+const preguntaEl = document.getElementById('pregunta');
+const categoriaLabel = document.getElementById('categoriaLabel');
+const contadorEl = document.getElementById('contador');
+const nuevaBtn = document.getElementById('nueva');
+const copiarBtn = document.getElementById('copiar');
+
+const STORAGE = 'preguntas_vistas_250_v1';
+let seen = JSON.parse(localStorage.getItem(STORAGE) || '{}');
+function save(){ localStorage.setItem(STORAGE, JSON.stringify(seen)); }
+
+function actualizarMeta(cat, idx){
+  const total = (PREGUNTAS[cat] || []).length;
+  const count = (seen[cat] || []).length || 0;
+  categoriaLabel.textContent = 'Categoría: ' + ({aspiracion:'Aspiración',confesion:'Confesión',union:'Unión',relaciones:'Relaciones',introspeccion:'Introspección'})[cat];
+  contadorEl.textContent = count + ' / ' + total;
+}
+
+function mostrarAleatoria(cat){
+  const lista = PREGUNTAS[cat] || [];
+  if(!lista.length) return;
+  seen[cat] = seen[cat] || [];
+  const unseen = lista.filter((_,i)=> !seen[cat].includes(i));
+  let idx;
+  let repeated = false;
+  if(unseen.length === 0){
+    // all seen => pick random and notify repeated
+    idx = Math.floor(Math.random()*lista.length);
+    repeated = true;
+  } else {
+    idx = unseen[Math.floor(Math.random()*unseen.length)];
+    repeated = false;
+    // map back to index: unseen holds values not indices, so fix:
+    // but since unseen currently stores elements, get index by find
+    idx = lista.findIndex(q=> q===unseen[Math.floor(Math.random()*unseen.length)]);
+  }
+  preguntaEl.textContent = lista[idx];
+  if(!seen[cat].includes(idx)) seen[cat].push(idx);
+  save();
+  actualizarMeta(cat, idx);
+  if(repeated) showToast('⚠️ Esta pregunta ya salió antes');
+  else showToast('Pregunta nueva ✓');
+}
+
+function showToast(msg, time=1400){
+  const t = document.createElement('div');
+  t.textContent = msg;
+  Object.assign(t.style, {position:'fixed',left:'50%',transform:'translateX(-50%)',bottom:'28px',background:'#222',color:'#fff',padding:'10px 14px',borderRadius:'10px',zIndex:9999,opacity:0});
+  document.body.appendChild(t);
+  requestAnimationFrame(()=> t.style.opacity = 1);
+  setTimeout(()=> { t.style.opacity = 0; setTimeout(()=> document.body.removeChild(t),300); }, time);
+}
+
+mostrarBtn.addEventListener('click', ()=> { mostrarAleatoria(categoriaSel.value); });
+nuevaBtn.addEventListener('click', ()=> { mostrarAleatoria(categoriaSel.value); });
+
+copiarBtn.addEventListener('click', async ()=>{
+  const text = preguntaEl.textContent || '';
+  if(!text) return;
+  try{ await navigator.clipboard.writeText(text); showToast('Copiado ✓'); } catch(e){ showToast('No se pudo copiar'); }
+});
+
+window.addEventListener('load', ()=> {
+  if(!seen) seen = {};
+  actualizarMeta(categoriaSel.value);
+  // show one on load
+  mostrarAleatoria(categoriaSel.value);
+});
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "250 Preguntas Profundas",
+  "short_name": "Preguntas250",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#fff7fb",
+  "theme_color": "#d6336c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
